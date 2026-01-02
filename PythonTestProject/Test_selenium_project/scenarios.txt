@@ -1,0 +1,95 @@
+Good question — building test scenarios for a big e‑commerce site like Rozetka is exactly what a senior‑SDET should know how to do. Below are several relevant automated test scenarios. You can adapt them in your framework (POM + pytest/pytest‑selenium or similar).
+
+---
+
+## 🔎 Examples of test scenarios for Rozetka (or any e‑commerce site)
+
+### **Test Case 1: Add a product to cart and verify cart contents**
+
+* **Purpose**: Ensure that when a user adds a product to the cart, it appears correctly in the cart.
+* **Steps**:
+
+  1. Navigate to home page.
+  2. Search for a specific product (or browse via category).
+  3. Open product detail page.
+  4. Click “Add to cart” (or equivalent button).
+  5. Open / go to the cart (or cart summary page).
+* **Assertion**: The cart contains the correct product — verify product name, quantity = 1 (or expected), and price matches product detail page price. Also verify cart total equals item price.
+
+---
+
+### **Test Case 2: Remove product from cart and verify cart is empty**
+
+* **Purpose**: Validate that removing a product from cart works as expected.
+* **Steps**:
+
+  1. Precondition: Have at least one product in the cart (you can reuse steps from Test Case 1).
+  2. Open the cart.
+  3. Click “Remove” (or delete) on the product.
+  4. Confirm removal if any pop-up appears.
+  5. Reload or re-open cart page.
+* **Assertion**: Cart shows zero items (or “cart is empty” message), total price = 0 (or no price), no product entry visible.
+
+---
+
+### **Test Case 3: Update quantity of product in cart, verify price and quantity change accordingly**
+
+* **Purpose**: Ensure that changing item quantity in cart updates both quantity and total price correctly.
+* **Steps**:
+
+  1. Add a product to the cart.
+  2. Go to cart page.
+  3. Change quantity from 1 to N (e.g. 3).
+  4. Trigger update (if needed — e.g. click update, or wait for auto‑update).
+* **Assertion**: Quantity shown in cart = N, total price = unit price × N (plus any shipping/fees if displayed), and individual price remains same.
+
+---
+
+### **Test Case 4: Proceed to checkout (without login / as guest), verify checkout page shows correct cart summary**
+
+* **Purpose**: Ensure user can proceed to checkout and sees correct cart summary before payment step.
+* **Steps**:
+
+  1. Add product(s) to cart.
+  2. Navigate to cart.
+  3. Click “Proceed to checkout” (or equivalent).
+  4. On checkout page, verify summary: item name(s), quantity, price(s), total, any shipping cost placeholder.
+* **Assertion**: Checkout summary matches cart contents and correct total price. Appropriate fields (address, payment, etc.) are displayed (but no real payment needed in test).
+
+---
+
+### **Test Case 5: Search for product and verify results relevance**
+
+* **Purpose**: Ensure that search functionality returns relevant items and displays correct product info.
+* **Steps**:
+
+  1. Navigate to home page.
+  2. Input a known product name (or keyword) into search bar.
+  3. Submit search.
+  4. Inspect results: first N results (e.g. 5 or 10).
+* **Assertion**: At least one result includes the searched keyword in title or description; product images, prices, and “Add to cart” (or “Buy”) buttons are visible; clicking first result leads to correct product detail page.
+
+---
+
+### **Test Case 6: Verify redirection when clicking a promotional banner / category link**
+
+* **Purpose**: Ensure that site navigation via banners / category links works — user is sent to correct page.
+* **Steps**:
+
+  1. On home page, locate a promotional banner or category link (e.g. electronics, smartphones, “Hot deals”).
+  2. Click the banner/link.
+* **Assertion**: URL changes to expected category or promo page; page header or some unique locator (e.g. category title) matches expected category; products list appears.
+
+---
+
+## 📌 Why these scenarios matter (and what to watch out for)
+
+* E‑commerce test suites often center around **search**, **cart**, **checkout**, and **navigation** — those are critical for conversion funnel. ([BrowserStack][1])
+* It's important to test **add/remove/update cart**, **checkout flow without login & with login**, **search & navigation**, **cart persistence / session behavior**, **product detail accuracy (price, images, description)**, and **category / filter navigation**. ([BrowserStack][1])
+* Also test **edge cases** — what happens if user adds many items, removes, changes quantity, or navigates back and forth. That helps catch price miscalculations, UI bugs, cart persistence issues, etc. ([Medium][2])
+
+---
+
+
+[1]: https://www.browserstack.com/guide/test-cases-for-ecommerce-website?utm_source=chatgpt.com "60 Test Cases for Ecommerce Website"
+[2]: https://medium.com/%40case_lab/testing-shopping-cart-checkout-process-444d08a09a91?utm_source=chatgpt.com "Testing Shopping Cart & Checkout Process"
